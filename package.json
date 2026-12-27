@@ -1,0 +1,15 @@
+{
+  "name": "pugazhmathi-portfolio",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Interactive night-desk portfolio website for Pugazhmathi B",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build": "echo Static site ready for deployment"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

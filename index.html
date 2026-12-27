@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pugazhmathi B — Portfolio</title>
+  <meta name="description" content="Interactive night-desk portfolio of Pugazhmathi B, Computer Science Engineering undergraduate from Chennai, Tamil Nadu." />
+
+  <!-- Fonts: Clean geometric sans, editorial italic serif, handwritten signature, monospace -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600;700&family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="css/styles.css?v=4" />
+</head>
+<body class="lamp-on">
+  <!-- Subtle grain overlay for filmic depth -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+
+  <!-- Top-Right Persistent Pull-Cord Lamp & Menu Toggle -->
+  <div class="pull-cord-widget" id="pullCordWidget">
+    <button
+      type="button"
+      class="pull-cord-btn"
+      id="pullCordBtn"
+      aria-label="Pull cord to toggle lamp and navigation menu"
+      title="Pull cord (toggle lamp / menu)"
+    >
+      <span class="cord-string"></span>
+      <span class="cord-bulb">
+        <span class="cord-glow"></span>
+      </span>
+    </button>
+
+    <div class="cord-menu" id="cordMenu" aria-hidden="true">
+      <nav class="cord-nav" aria-label="Quick navigation">
+        <a href="#home" data-nav="home">Home</a>
+        <a href="#projects" data-nav="projects">Projects</a>
+        <a href="#work" data-nav="work">Work</a>
+        <a href="#journey" data-nav="journey">Journey</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+        <button type="button" class="cord-nav-btn" id="cordResumeBtn">Résumé</button>
+      </nav>
+      <p class="cord-hint" id="cordHint">Pull the cord again to switch the lamp back on.</p>
+    </div>
+  </div>
+
+  <!-- Main Scroll Container -->
+  <main id="mainContent">
+    <!-- ==================== 1. HERO: INTERACTIVE NIGHT DESK ==================== -->
+    <section class="hero section" id="home" data-section="home">
+      <!-- Dynamic Room Lighting Layers -->
+      <div class="room-ambient" aria-hidden="true"></div>
+      <div class="room-lamp-glow" aria-hidden="true"></div>
+
+      <div class="hero-inner">
+        <!-- Left Copy Column -->
+        <div class="hero-copy">
+          <div class="status-pill" id="statusPill">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Open to work</span>
+            <span class="status-sep">·</span>
+            <span id="statusLocation">Chennai, Tamil Nadu, India</span>
+            <span class="status-sep">·</span>
+            <span id="statusClock" class="mono">--:--</span>
+          </div>
+
+          <h1 class="hero-title">
+            Hi, I’m<br />
+            <span id="heroFirstName">Pugazhmathi</span><span class="accent-dot">.</span>
+          </h1>
+
+          <p class="hero-tagline" id="heroTagline">
+            I build the systems behind modern web and product experiences.
+          </p>
+
+          <p class="hero-bio" id="heroBio">
+            Replace this short bio with your specialty, the kinds of products you build, and the impact you focus on across frontend, backend, and cloud.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#work" class="btn btn-primary">See my work</a>
+            <button type="button" class="btn btn-secondary" id="openResumeHeroBtn">
+              Open my résumé
+            </button>
+          </div>
+
+          <div class="hero-stack" id="heroStack" aria-label="Core technologies"></div>
+        </div>
+
+        <!-- Right Interactive Desk Scene -->
+        <div class="desk-stage" id="deskStage" aria-label="Interactive developer desk">
+          <!-- Back Wall Decor -->
+          <div class="wall-shelf-left" aria-hidden="true">
+            <div class="shelf-books">
+              <span class="mini-book b1"></span>
+              <span class="mini-book b2"></span>
+              <span class="mini-book b3"></span>
+            </div>
+            <div class="shelf-plank"></div>
+          </div>
+
+          <div class="wall-pegboard-right" aria-hidden="true">
+            <div class="peg-shelf"></div>
+            <div class="peg-card"></div>
+          </div>
+
+          <!-- Warm desk surface & shadows -->
+          <div class="desk-surface" aria-hidden="true">
+            <div class="desk-light-pool"></div>
+            <div class="desk-mat"></div>
+            <div class="desk-edge"></div>
+          </div>
+
+          <!-- Desk Lamp (Interactive ON/OFF toggle) -->
+          <button
+            type="button"
+            class="desk-lamp"
+            id="deskLampBtn"
+            aria-label="Toggle desk lamp"
+            title="Click to toggle lamp"
+          >
+            <span class="lamp-cone" aria-hidden="true"></span>
+            <span class="lamp-bulb-glow" aria-hidden="true"></span>
+            <svg viewBox="0 0 180 280" class="lamp-svg" aria-hidden="true">
+              <!-- Shadow -->
+              <ellipse cx="78" cy="260" rx="52" ry="12" fill="rgba(0,0,0,0.45)" />
+              <!-- Base -->
+              <ellipse cx="78" cy="254" rx="40" ry="11" fill="#1b1c20" />
+              <ellipse cx="78" cy="250" rx="34" ry="8" fill="#2c2d33" class="lamp-rim" />
+              <!-- Stem -->
+              <path
+                d="M72 248 L56 128 L128 84"
+                fill="none"
+                stroke="#25262c"
+                stroke-width="7"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              />
+              <path
+                d="M74 248 L58 128 L130 84"
+                fill="none"
+                stroke="#4a443c"
+                stroke-width="1.5"
+                stroke-linecap="round"
+                class="lamp-metal-highlight"
+              />
+              <!-- Joint -->
+              <circle cx="56" cy="128" r="7" fill="#1c1d22" stroke="#5c5346" stroke-width="1.5" />
+              <!-- Shade -->
+              <g transform="translate(132 92) rotate(32)">
+                <path
+                  d="M-12 -14 L12 -14 L34 38 L-34 38 Z"
+                  fill="#1f2025"
+                  stroke="#3b3630"
+                  stroke-width="1.2"
+                />
+                <ellipse cx="0" cy="38" rx="34" ry="7" fill="#ffdfaa" class="lamp-inner-face" />
+                <circle cx="0" cy="36" r="10" fill="#fff6de" class="lamp-bulb-core" />
+              </g>
+            </svg>
+            <span class="lamp-power-hint" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M12 2v10M18.36 6.64a9 9 0 1 1-12.72 0" />
+              </svg>
+            </span>
+          </button>
+
+          <!-- Anchor so zoomed monitor pops cleanly onto <body> above blur backdrop -->
+          <div id="monitorAnchor" hidden></div>
+          <!-- Desktop Monitor (Interactive: Code / Zoom / Résumé PDF) -->
+          <div class="desk-monitor" id="deskMonitor">
+            <div class="monitor-stand-neck" aria-hidden="true"></div>
+            <div class="monitor-stand-base" aria-hidden="true"></div>
+            <div class="monitor-shadow" aria-hidden="true"></div>
+
+            <div class="monitor-bezel">
+              <div class="monitor-screen" id="monitorScreen" role="region" aria-label="Interactive monitor">
+                <!-- Monitor Mode 1: Code Editor (engineer.ts) -->
+                <div class="monitor-mode monitor-code active" id="monitorCodeMode">
+                  <div class="editor-bar">
+                    <span class="editor-dots"><i></i><i></i><i></i></span>
+                    <span class="editor-tab" id="editorTabName">engineer.ts</span>
+                    <button type="button" class="editor-action" id="zoomMonitorBtn" title="Zoom monitor">
+                      Expand
+                    </button>
+                  </div>
+                  <pre class="editor-body mono" id="editorBody"><code></code></pre>
+                  <div class="editor-footer">
+                    <button type="button" class="mini-pill-btn" id="jumpYogaMatBtn">
+                      ★ Yoga Mat
+                    </button>
+                    <button type="button" class="mini-pill-btn subtle" id="monitorResumeBtn">
+                      Open résumé
+                    </button>
+                  </div>
+                </div>
+
+                <!-- Monitor Mode 2: Embedded Real Résumé PDF Viewer -->
+                <div class="monitor-mode monitor-pdf" id="monitorPdfMode" aria-hidden="true">
+                  <div class="pdf-toolbar">
+                    <span class="pdf-title mono" id="pdfFileName">Pugazhmathi-B-Resume.pdf</span>
+                    <span class="pdf-page mono">Page 1 / 1</span>
+                    <div class="pdf-actions">
+                      <a class="pdf-btn" id="pdfOpenNewBtn" href="assets/Pugazhmathi-B-Resume.pdf" target="_blank" rel="noreferrer">Open ↗</a>
+                      <a class="pdf-btn" id="pdfDownloadBtn" href="assets/Pugazhmathi-B-Resume.pdf" download="Pugazhmathi-B-Resume.pdf">Download ↓</a>
+                      <button type="button" class="pdf-btn close" id="closePdfBtn">Close</button>
+                    </div>
+                  </div>
+                  <div class="pdf-viewport pdf-embed-viewport">
+                    <iframe
+                      id="pdfEmbedFrame"
+                      class="pdf-embed-frame"
+                      src="assets/Pugazhmathi-B-Resume.pdf#toolbar=1&navpanes=0&view=FitH"
+                      title="Pugazhmathi B Resume PDF"
+                    ></iframe>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Interactive Sticky Notes on Monitor Bezel -->
+              <button
+                type="button"
+                class="sticky-note sticky-yellow"
+                id="stickyYogaNote"
+                title="Jump to Smart AI Yoga Mat project"
+              >
+                <span class="sticky-text">Best Proj<br />Yoga Mat ★</span>
+              </button>
+
+              <button
+                type="button"
+                class="sticky-note sticky-amber"
+                id="stickySkillsNote"
+                title="Open Skills notebook"
+              >
+                <span class="sticky-text">Skills<br />book ↙</span>
+              </button>
+
+              <button
+                type="button"
+                class="sticky-note sticky-coral"
+                id="stickyResumeNote"
+                title="Open Résumé in monitor"
+              >
+                <span class="sticky-text">View<br />CV →</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stacked Desk Notebooks (Top Burgundy = Interactive 3D Skills Book) -->
+          <div class="desk-notebooks">
+            <div class="notebook-bottom" aria-hidden="true"></div>
+            <button
+              type="button"
+              class="notebook-top burgundy-book"
+              id="openSkillsBookBtn"
+              aria-label="Open Skills notebook"
+              title="Click to open Skills notebook"
+            >
+              <span class="nb-cover-face">
+                <span class="nb-kicker">CHAPTER</span>
+                <span class="nb-sig" id="deskBookSig">Pugazhmathi</span>
+                <span class="nb-title">Skills</span>
+              </span>
+              <span class="nb-spine" aria-hidden="true"></span>
+              <span class="nb-pages" aria-hidden="true"></span>
+            </button>
+            <span class="desk-hotspot-label skills-label">Open Skills</span>
+          </div>
+
+          <!-- Desk Keyboard -->
+          <div class="desk-keyboard" aria-hidden="true">
+            <div class="kb-keys"></div>
+          </div>
+
+          <!-- Desk Mouse -->
+          <div class="desk-mouse" aria-hidden="true"></div>
+
+          <!-- Small Notepad -->
+          <div class="desk-notepad" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+
+          <!-- Coffee Mug -->
+          <div class="desk-mug" aria-hidden="true">
+            <span class="mug-steam"></span>
+            <span class="mug-handle"></span>
+          </div>
+
+          <!-- Potted Snake Plant -->
+          <div class="desk-plant" aria-hidden="true">
+            <span class="leaf l1"></span>
+            <span class="leaf l2"></span>
+            <span class="leaf l3"></span>
+            <span class="leaf l4"></span>
+            <span class="leaf l5"></span>
+            <div class="plant-pot"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 2. SIDE PROJECTS ==================== -->
+    <section class="projects section" id="projects" data-section="projects">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="projectsEyebrow">SIDE PROJECTS</p>
+          <h2 class="section-title" id="projectsHeading">Things I build after hours.</h2>
+        </div>
+
+        <div class="projects-track" id="projectsGrid">
+          <!-- Populated dynamically by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. PRODUCTION WORK ==================== -->
+    <section class="work section" id="work" data-section="work">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="workEyebrow">WORK</p>
+          <h2 class="section-title" id="workHeading">Systems I owned end to end.</h2>
+          <p class="section-subtitle" id="workSubtitle">
+            Production systems and flagship projects. Swap in your real companies, challenges, architecture flow, and measurable impact.
+          </p>
+        </div>
+
+        <div class="work-carousel">
+          <div class="work-card" id="workCard">
+            <!-- Populated dynamically by JS -->
+          </div>
+
+          <div class="work-controls">
+            <button type="button" class="icon-circle-btn" id="workPrevBtn" aria-label="Previous work item">←</button>
+            <div class="work-counter mono">
+              <span id="workCurrentIndex">01</span>
+              <span class="work-divider"></span>
+              <span id="workTotalCount">03</span>
+            </div>
+            <button type="button" class="icon-circle-btn" id="workNextBtn" aria-label="Next work item">→</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 4. ROADMAP / JOURNEY ==================== -->
+    <section class="journey section" id="journey" data-section="journey">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow" id="journeyEyebrow">THE ROADMAP</p>
+          <h2 class="section-title" id="journeyHeading">From curiosity to code.</h2>
+        </div>
+
+        <div class="roadmap-layout">
+          <!-- Left Active Milestone -->
+          <div class="roadmap-info" id="roadmapInfo">
+            <div class="roadmap-year" id="roadmapYear">2018</div>
+            <div class="roadmap-badge mono" id="roadmapBadge">EDUCATION</div>
+            <h3 class="roadmap-title" id="roadmapTitle">Started my degree</h3>
+            <p class="roadmap-place" id="roadmapPlace">Fatima Matriculation Hr. Sec. School</p>
+            <p class="roadmap-desc" id="roadmapDesc">
+              Placeholder milestone — swap in your school, degree, and the moment your foundation started.
+            </p>
+
+            <div class="roadmap-step-nav">
+              <span class="roadmap-step mono" id="roadmapStepNum">01</span>
+              <span class="roadmap-step-bar">
+                <span class="roadmap-step-bar-fill" id="roadmapStepBarFill"></span>
+              </span>
+              <span class="roadmap-step-total mono" id="roadmapStepTotal">06</span>
+              <div class="roadmap-arrows">
+                <button type="button" class="icon-circle-btn small" id="roadmapPrevBtn" aria-label="Previous milestone">←</button>
+                <button type="button" class="icon-circle-btn small" id="roadmapNextBtn" aria-label="Next milestone">→</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right Glowing Curved SVG Road -->
+          <div class="roadmap-visual">
+            <svg viewBox="0 0 680 310" class="roadmap-svg" id="roadmapSvg" aria-label="Interactive career roadmap">
+              <defs>
+                <filter id="amberGlow" x="-40%" y="-40%" width="180%" height="180%">
+                  <feGaussianBlur stdDeviation="5" result="blur" />
+                  <feMerge>
+                    <feMergeNode in="blur" />
+                    <feMergeNode in="SourceGraphic" />
+                  </feMerge>
+                </filter>
+                <linearGradient id="roadActiveGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#e8943c" />
+                  <stop offset="65%" stop-color="#f7c478" />
+                  <stop offset="100%" stop-color="#fff2d6" />
+                </linearGradient>
+              </defs>
+
+              <!-- Faint background path -->
+              <path
+                id="roadmapBasePath"
+                d="M 45 235 C 120 235, 130 70, 225 70 C 320 70, 325 225, 425 225 C 520 225, 535 90, 635 90"
+                fill="none"
+                stroke="rgba(255,255,255,0.12)"
+                stroke-width="2.5"
+                stroke-linecap="round"
+              />
+              <!-- Illuminated active path -->
+              <path
+                id="roadmapActivePath"
+                d="M 45 235 C 120 235, 130 70, 225 70 C 320 70, 325 225, 425 225 C 520 225, 535 90, 635 90"
+                fill="none"
+                stroke="url(#roadActiveGrad)"
+                stroke-width="3"
+                stroke-linecap="round"
+                filter="url(#amberGlow)"
+              />
+              <!-- Nodes injected by JS -->
+              <g id="roadmapNodes"></g>
+            </svg>
+          </div>
+        </div>
+
+        <p class="roadmap-hint mono" id="roadmapHint">KEEP SCROLLING OR CLICK A NODE TO TRAVEL THE ROAD</p>
+      </div>
+    </section>
+
+    <!-- ==================== 5. ABOUT & CONTACT (DRAGGABLE DESK MAT) ==================== -->
+    <section class="contact section" id="contact" data-section="contact">
+      <div class="container">
+        <div class="contact-layout">
+          <!-- Left Info -->
+          <div class="contact-copy">
+            <p class="eyebrow" id="contactEyebrow">ABOUT & CONTACT</p>
+            <h2 class="contact-title">
+              <span id="contactLead">Let's</span>
+              <em id="contactAccent">talk.</em>
+            </h2>
+            <p class="contact-desc" id="contactDesc">
+              Everything about me is on this desk. Drag things around, open the résumé, take my card or stamp your way to LinkedIn.
+            </p>
+
+            <div class="contact-links">
+              <button type="button" class="contact-row" id="copyEmailRow">
+                <span class="contact-label mono">EMAIL</span>
+                <span class="contact-value" id="contactEmail">mathypugazh24@gmail.com</span>
+                <span class="contact-action mono">Copy</span>
+              </button>
+              <button type="button" class="contact-row" id="copyPhoneRow">
+                <span class="contact-label mono">PHONE</span>
+                <span class="contact-value" id="contactPhone">+91 8825777927</span>
+                <span class="contact-action mono">Copy</span>
+              </button>
+              <a href="#" target="_blank" rel="noreferrer" class="contact-row" id="contactLinkedinRow">
+                <span class="contact-label mono">LINKEDIN</span>
+                <span class="contact-value" id="contactLinkedin">in/pugazh-mathy</span>
+                <span class="contact-action mono">↗</span>
+              </a>
+              <a href="https://github.com/Pugazhmathy" target="_blank" rel="noreferrer" class="contact-row" id="contactGithubRow">
+                <span class="contact-label mono">GITHUB</span>
+                <span class="contact-value" id="contactGithub">github.com/Pugazhmathy</span>
+                <span class="contact-action mono">↗</span>
+              </a>
+              <a href="assets/Pugazhmathi-B-Resume.pdf" target="_blank" rel="noreferrer" class="contact-row" id="contactResumeRow">
+                <span class="contact-label mono">RÉSUMÉ</span>
+                <span class="contact-value" id="contactResumeFile">Pugazhmathi-B-Resume.pdf</span>
+                <span class="contact-action mono">PDF ↗</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Right Interactive Draggable Desk Mat -->
+          <div class="contact-desk-mat" id="contactDeskMat" aria-label="Interactive desk items — drag them around">
+            <span class="mat-hint mono">Drag items around ✦</span>
+
+            <!-- 1. Navy Résumé Booklet -->
+            <div
+              class="desk-item item-resume-book"
+              data-draggable
+              style="--x: 24px; --y: 34px; --rot: -4deg;"
+            >
+              <button type="button" class="mini-navy-book" id="openResumeBookBtn">
+                <span class="mnb-kicker mono">RÉSUMÉ · <span id="miniBookYear">2026</span></span>
+                <span class="mnb-sig" id="miniBookSig">Pugazhmathi</span>
+                <span class="mnb-name" id="miniBookName">Pugazhmathi B</span>
+                <span class="mnb-role" id="miniBookRole">Full Stack Engineer</span>
+                <span class="mnb-open mono">Open the book →</span>
+              </button>
+            </div>
+
+            <!-- 2. Polaroid Photo Card -->
+            <div
+              class="desk-item item-polaroid"
+              data-draggable
+              style="--x: 215px; --y: 18px; --rot: 4deg;"
+            >
+              <div class="polaroid-frame">
+                <div class="polaroid-photo" id="polaroidPhoto">
+                  <!-- Clean SVG avatar placeholder (replaced if polaroidPhoto URL set) -->
+                  <svg viewBox="0 0 120 120" class="avatar-svg" aria-hidden="true">
+                    <rect width="120" height="120" fill="#182235" />
+                    <circle cx="60" cy="46" r="21" fill="#e5b895" />
+                    <path d="M36 42 Q60 12 84 42 Q81 24 60 22 Q39 24 36 42 Z" fill="#1c1f28" />
+                    <path d="M22 120 C24 84, 96 84, 98 120 Z" fill="#2c3a54" />
+                    <path d="M46 88 L60 105 L74 88" fill="#e8e2d8" />
+                  </svg>
+                </div>
+                <span class="polaroid-caption mono" id="polaroidCaption">PUGAZHMATHI B</span>
+              </div>
+            </div>
+
+            <!-- 3. GitHub Circular Sticker -->
+            <a
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              class="desk-item item-github-sticker"
+              data-draggable
+              id="stickerGithubLink"
+              style="--x: 378px; --y: 42px; --rot: -6deg;"
+              title="GitHub profile"
+            >
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="#0d0e12" aria-hidden="true">
+                <path
+                  d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.55 0-.27-.01-1.17-.02-2.12-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.8.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"
+                />
+              </svg>
+            </a>
+
+            <!-- 4. Dark Business Card -->
+            <button
+              type="button"
+              class="desk-item item-biz-card"
+              data-draggable
+              id="bizCardBtn"
+              style="--x: 222px; --y: 185px; --rot: -3deg;"
+              title="Click to copy email"
+            >
+              <span class="biz-name" id="bizCardName">Pugazhmathi B</span>
+              <span class="biz-role mono" id="bizCardRole">CSE UNDERGRADUATE</span>
+              <span class="biz-line"></span>
+              <span class="biz-email mono" id="bizCardEmail">mathypugazh24@gmail.com</span>
+            </button>
+
+            <!-- 5. LinkedIn Stamp Tile -->
+            <a
+              href="#"
+              target="_blank"
+              rel="noreferrer"
+              class="desk-item item-linkedin-tile"
+              data-draggable
+              id="stickerLinkedinLink"
+              style="--x: 190px; --y: 266px; --rot: 6deg;"
+              title="LinkedIn profile"
+            >
+              <span>in</span>
+            </a>
+
+            <!-- 6. Yellow Sticky Note -->
+            <div
+              class="desk-item item-sticky-note"
+              data-draggable
+              style="--x: 298px; --y: 278px; --rot: -2deg;"
+            >
+              <p id="contactStickyNote">Open to full-stack, backend &amp; software engineer roles.</p>
+            </div>
+          </div>
+        </div>
+
+        <footer class="site-footer mono">
+          <span>© <span id="footerYear">2026</span> <span id="footerName">Pugazhmathi B</span></span>
+          <span>Chennai, Tamil Nadu · Built with warm lamp light &amp; code.</span>
+        </footer>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== PERSISTENT BOTTOM GLASS DOCK ==================== -->
+  <nav class="floating-dock" id="floatingDock" aria-label="Primary navigation">
+    <a href="#home" class="dock-link active" data-nav="home">Home</a>
+    <a href="#work" class="dock-link" data-nav="work">Work</a>
+    <a href="#projects" class="dock-link" data-nav="projects">Projects</a>
+    <a href="#journey" class="dock-link" data-nav="journey">Journey</a>
+    <a href="#contact" class="dock-link" data-nav="contact">Contact</a>
+    <span class="dock-sep" aria-hidden="true"></span>
+    <span class="dock-clock mono" id="dockClock">--:--</span>
+  </nav>
+
+  <!-- ==================== 3D INTERACTIVE BOOK MODAL (Skills & Résumé) ==================== -->
+  <div class="modal-backdrop" id="bookModal" aria-hidden="true">
+    <div class="modal-book-stage">
+      <button type="button" class="modal-close-btn" id="closeBookModalBtn" aria-label="Close book">✕</button>
+
+      <div class="book-3d-wrap" id="book3dWrap">
+        <div class="book-3d" id="book3d">
+          <!-- Pages generated dynamically by JS -->
+        </div>
+      </div>
+
+      <div class="book-controls">
+        <button type="button" class="btn btn-secondary small" id="bookPrevBtn">← Prev</button>
+        <span class="book-page-indicator mono" id="bookPageIndicator">Cover</span>
+        <button type="button" class="btn btn-primary small" id="bookNextBtn">Open / Next →</button>
+      </div>
+      <div class="book-pdf-actions" id="bookPdfActions" style="display:none">
+        <a class="btn btn-secondary small" id="bookPdfOpenBtn" href="assets/Pugazhmathi-B-Resume.pdf" target="_blank" rel="noreferrer">Open Full PDF ↗</a>
+        <a class="btn btn-primary small" id="bookPdfDownloadBtn" href="assets/Pugazhmathi-B-Resume.pdf" download="Pugazhmathi-B-Resume.pdf">Download PDF ↓</a>
+      </div>
+      <p class="book-hint mono">Click cover or arrows to flip pages</p>
+    </div>
+  </div>
+
+  <!-- ==================== PROJECT DETAIL MODAL ==================== -->
+  <div class="modal-backdrop" id="projectModal" aria-hidden="true">
+    <div class="project-modal-card">
+      <button type="button" class="modal-close-btn" id="closeProjectModalBtn" aria-label="Close modal">✕</button>
+      <p class="eyebrow" id="pmCategory">SIDE PROJECT</p>
+      <h3 class="pm-title" id="pmTitle">Project Title</h3>
+      <p class="pm-desc" id="pmDesc"></p>
+      <div class="pm-details-box" id="pmDetails"></div>
+      <div class="tag-row" id="pmTags"></div>
+      <div class="pm-actions">
+        <a href="#" class="btn btn-primary small" id="pmLiveBtn" target="_blank" rel="noreferrer">Live Preview ↗</a>
+        <a href="#" class="btn btn-secondary small" id="pmRepoBtn" target="_blank" rel="noreferrer">Source Code</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="data/portfolio.js?v=4"></script>
+  <script src="js/app.js?v=4"></script>
+</body>
+</html>
